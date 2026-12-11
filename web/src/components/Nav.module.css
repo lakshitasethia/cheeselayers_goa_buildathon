@@ -1,0 +1,95 @@
+.bar {
+  position: fixed;
+  z-index: 50;
+  top: var(--gutter);
+  left: var(--gutter);
+  right: var(--gutter);
+  height: var(--nav-h);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background-color: var(--paper);
+  background-image: var(--noise);
+  border: 1px solid var(--line);
+  transition: transform 600ms var(--ease-out);
+}
+
+.bar[data-hidden="true"] {
+  transform: translateY(calc(-100% - var(--gutter) - 2px));
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+
+.links {
+  display: flex;
+  align-items: stretch;
+}
+
+.cell {
+  position: relative;
+  width: clamp(120px, 9.6vw, 148px);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-left: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* The little corner tick from a drawing sheet */
+.cell::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.6;
+}
+
+.cell:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.cta {
+  color: var(--brand);
+}
+
+.cta svg {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+}
+
+.cta::after {
+  display: none;
+}
+
+.cta:hover {
+  background-color: var(--brand);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .cell:not(.cta) {
+    display: none;
+  }
+
+  .wordmark {
+    padding: 0 14px;
+  }
+}

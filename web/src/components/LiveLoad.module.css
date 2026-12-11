@@ -1,0 +1,118 @@
+.window {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  display: grid;
+  align-content: start;
+  min-height: 590px;
+}
+
+.chrome {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.title {
+  margin: 0;
+  padding: 14px 12px 8px;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.facts li {
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.status {
+  margin: 0 12px 12px;
+  padding: 8px 10px;
+  border: 1px dashed var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.status[data-state="booked"] {
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  color: #fff;
+}
+
+.calls {
+  list-style: none;
+  margin: 0 12px 12px;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13.5px;
+  transition: opacity 300ms ease, background-color 300ms ease;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row[data-status="booked"] {
+  background: var(--brand-soft);
+}
+
+.row[data-status="released"],
+.row[data-status="outbid"],
+.row[data-status="not_free"],
+.row[data-status="no_answer"],
+.row[data-status="too_expensive"] {
+  opacity: 0.55;
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+
+.board {
+  padding: 0 12px 12px;
+}
+
+@media (max-width: 560px) {
+  .window {
+    min-height: 620px;
+  }
+}
