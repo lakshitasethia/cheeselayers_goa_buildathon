@@ -1,0 +1,16 @@
+# The free Render server sleeps after 15 idle minutes and then takes up to a
+# minute to answer, which once made the desk dial a number twice. This pings
+# it every 10 minutes from 08:30 to 23:30 IST only: Render's free plan has 750
+# instance hours a month across the whole workspace, so it isn't kept up all day.
+name: Keep the server awake
+
+on:
+  schedule:
+    - cron: "*/10 3-17 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 https://bhaada-goa.onrender.com/api/config > /dev/null
